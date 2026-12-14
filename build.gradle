@@ -1,0 +1,31 @@
+plugins {
+  id 'java'
+}
+
+group = 'ru.mifi'
+version = '1.0.0'
+
+repositories {
+  mavenCentral()
+}
+
+dependencies {
+  implementation files('libs/heroes_task_lib-1.0-SNAPSHOT.jar')
+  testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+  testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+tasks.withType(JavaCompile).configureEach {
+  options.release = 17
+  options.encoding = 'UTF-8'
+}
+
+test {
+  useJUnitPlatform()
+}
+
+jar {
+  archiveFileName = 'heroes-task.jar'
+  preserveFileTimestamps = false
+  reproducibleFileOrder = true
+}
